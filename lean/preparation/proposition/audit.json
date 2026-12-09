@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The spectrum is nonempty. At N = 1 the adjacent-gap condition ranges over no pairs.",
+      "clause": "ordered-spectrum-and-time",
+      "conclusion": "Positive consecutive differences recover the strict ordering of the real energy levels required by Eq. (4).",
+      "definitions": "Lean level lam i represents the paper’s level λ with one-based index i.val + 1.",
+      "dependencies": "Strict ordering follows by transitivity from positive gaps, using π > 0 and t₀ > 0.",
+      "hypotheses": "The target requires 0 < N. SpectrumCondition requires positive time and strictly positive adjacent gaps.",
+      "nonvacuity": "The fixed upstream witness uses eight increasing real energy levels and the positive time π.",
+      "quantifiers": "Every positive natural N indexes every real spectrum lam and every real transfer time t₀.",
+      "scope_and_credit": "The ordered real spectrum and transfer time come from Kay’s spectral formulation in §2.2, p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The literal p. 4 wording starts at m = 1. The equally spaced example on p. 5 has m = 0 at t₀ = π.",
+      "clause": "positive-adjacent-gaps",
+      "conclusion": "Every admissible adjacent gap is positive and becomes an odd integer after normalization by t₀ / π.",
+      "definitions": "The gap from lam n to lam (n + 1) corresponds to the gap ending at paper index n + 2.",
+      "dependencies": "The condition uses natural multipliers, their real coercions, and the Mathlib real constant π.",
+      "hypotheses": "The definition enforces 0 < m n and the exact equation (2 m n + 1) π / t₀ for each valid adjacent gap.",
+      "nonvacuity": "The fixed witness has multipliers 15, 7, 9, 11, 9, 7, 15, all admissible under either reading.",
+      "quantifiers": "There is one independently chosen natural-valued multiplier for every n with n + 1 < N.",
+      "scope_and_credit": "The frozen formulation follows the explicit positive-integer wording immediately after Kay’s Eq. (4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 the product is empty and equals one, as for the derivative of a monic linear polynomial.",
+      "clause": "characteristic-derivative",
+      "conclusion": "The product is the real denominator B′(λₙ) used for level n in the sum in Eq. (13).",
+      "definitions": "Each factor is lam n − lam j, giving the derivative of the monic characteristic product at λₙ.",
+      "dependencies": "The Mathlib filtered finite product excludes precisely the index j = n from Fin N.",
+      "hypotheses": "Admissible levels are strictly ordered, so each included difference has two distinct endpoints.",
+      "nonvacuity": "Distinctness ensures a nonzero derivative denominator at every level, including N = 1.",
+      "quantifiers": "At each level n, the product ranges over every other level j of the same finite spectrum.",
+      "scope_and_credit": "Kay gives this characteristic derivative product in the proof of Lemma 5 on p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first level has normalized value zero. Every remainder lies between 0 and M − 1 for M > 2.",
+      "clause": "integer-residue-class",
+      "conclusion": "The remainder equation z % M = k imposes exactly the congruence at the top of p. 11.",
+      "definitions": "The reference level lam ⟨0, n.pos⟩ is λ₁. The integer witness is coerced to ℝ before equating it with the normalized difference.",
+      "dependencies": "The predicate uses integer remainder with positive modulus and the injective real coercion of integers.",
+      "hypotheses": "Summing the integer-scaled gaps from λ₁ to the specified level gives an integer under Eq. (4).",
+      "nonvacuity": "The normalized value yields a unique integer z and hence exactly one residue label for each level.",
+      "quantifiers": "Membership for every candidate class and level requires an integer witness z for the normalized difference.",
+      "scope_and_credit": "The residue restriction is Kay’s continuation of the statement of Lemma 6 at the top of p. 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unoccupied residue class has an empty sum and contributes zero, exactly as in the source formula.",
+      "clause": "residue-class-sum",
+      "conclusion": "The filter and signed summand together give the real value Rₖ defined in Lemma 6 and Eq. (13).",
+      "definitions": "The exponent n.val + 1 restores the one-based sign in Eq. (13), and derivativeAt supplies its denominator.",
+      "dependencies": "The filtered finite sum uses Mathlib big operators and classical decidability of residue membership.",
+      "hypotheses": "Every term uses the same spectrum, time and modulus and divides by the derivative at its own level.",
+      "nonvacuity": "Class zero contains the reference level. In an ordered spectrum the summands all have the same sign.",
+      "quantifiers": "For each residue k, the sum runs over precisely the finite level indices with InClass membership.",
+      "scope_and_credit": "Kay gives the summand in Eq. (13) on p. 10 and the index restriction on p. 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are M valid labels and empty classes still enter the comparisons with the value zero.",
+      "clause": "equality-of-all-residue-sums",
+      "conclusion": "Pairwise equality expresses the inner condition of Lemma 6, which the conjecture negates.",
+      "definitions": "RateCondition compares the values of rateSum at a fixed spectrum, transfer time and modulus.",
+      "dependencies": "RateCondition is defined solely in terms of rateSum at the two bounded class labels.",
+      "hypotheses": "Both sums use identical spectral data, and each class with label from zero through M − 1 is included.",
+      "nonvacuity": "The pinned M = 4 witness satisfies every pairwise comparison at a common nonzero sum.",
+      "quantifiers": "The pairwise equality ranges over every pair k and k′ of natural labels strictly below M.",
+      "scope_and_credit": "Lemma 6 identifies equality of all Rₖ as the spectral criterion for exact rate M/(2t₀).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "M = 2 is excluded. M = N/2 is included, at the boundary of the range M > N/2 for which Kay reports a proof.",
+      "clause": "universal-transfer-rate-conjecture",
+      "conclusion": "For every admissible choice the negated RateCondition states that the residue-class sums cannot all be equal.",
+      "definitions": "SpectrumCondition packages the adjacent-gap hypotheses and RateCondition packages equality of the class sums.",
+      "dependencies": "The six frozen definitions unfold to the corresponding upstream definitions, yielding the same negated claim for the solution.",
+      "hypotheses": "Admissible inputs have positive N and t₀, the positive multipliers of Eq. (4), and M strictly greater than two.",
+      "nonvacuity": "The fixed result supplies N = 8, t₀ = π and M = 4 with all four class sums equal, refuting the universal proposition.",
+      "quantifiers": "The proposition ranges over every N, spectrum, time and integer modulus above two. Positive integer moduli are represented by naturals.",
+      "scope_and_credit": "Kay poses the spectral conjecture on p. 11, and TrureTuring contributors provide the pinned formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f82f3f96c6cd224fbd8705651bafe8959f9b39eb71aa7e8d2f77d74e675fdb99",
+  "repository": "lean4human/L4H-20261209-152410-B3F4-KayTransferRateRefutation",
+  "reviewer_operation": "site-review-W-GkEbWAb1Y0JvDxPVAGKXJYcARZ7HqvS2TjWkBjh5Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses cover the ordered nonempty real spectrum, positive time and adjacent gaps in Eq. (4), the characteristic derivative on p. 5, the p. 11 residue restriction, the full summand in Eq. (13), every class comparison, and the universal impossibility in the conjecture. Eq. (4) describes the multipliers as positive, while the equally spaced example on p. 5 has zero multipliers at t₀ = π. The freeze uses the explicit positive convention, and the counterexample is admissible under both readings. The paper reports a partial proof for M > N/2. The pinned counterexample lies at M = N/2.",
+  "source_digest": "d27f813e374c4120d132834bfa2fe022f17e99fbf99c74a5e5c8b49caae9c955",
+  "target_id": "proposition"
+}

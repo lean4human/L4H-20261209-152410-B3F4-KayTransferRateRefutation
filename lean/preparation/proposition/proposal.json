@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 1$ be an integer, let $\\lambda_1<\\cdots<\\lambda_N$ be real energy levels, and let $t_0>0$.",
+      "id": "ordered-spectrum-and-time",
+      "lean_fragment": "∀ N : ℕ, 0 < N → ∀ (lam : Fin N → ℝ) (t₀ : ℝ), KayTransferRate.SpectrumCondition lam t₀ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $2\\le n\\le N$, assume there is a positive integer $m_n$ with\n$$\n\\lambda_n-\\lambda_{n-1}=(2m_n+1)\\frac{\\pi}{t_0}.\n$$\nThis is the perfect state transfer condition for the ordered spectrum in Eq. (4). The multipliers may vary between gaps.",
+      "id": "positive-adjacent-gaps",
+      "lean_fragment": "def KayTransferRate.SpectrumCondition {N : ℕ} (lam : Fin N → ℝ) (t₀ : ℝ) : Prop :=\n  0 < t₀ ∧ ∃ m : ℕ → ℕ, ∀ n : ℕ, ∀ h : n + 1 < N,\n    0 < m n ∧\n      lam ⟨n + 1, h⟩ - lam ⟨n, Nat.lt_of_succ_lt h⟩ = (2 * (m n : ℝ) + 1) * Real.pi / t₀",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B'(\\lambda_n)=\\prod_{\\substack{1\\le j\\le N\\\\j\\ne n}}(\\lambda_n-\\lambda_j)",
+      "id": "characteristic-derivative",
+      "lean_fragment": "def KayTransferRate.derivativeAt {N : ℕ} (lam : Fin N → ℝ) (n : Fin N) : ℝ :=\n  ∏ j : Fin N with j ≠ n, (lam n - lam j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "z_n=\\frac{t_0}{\\pi}(\\lambda_n-\\lambda_1).\n$$\nThe gap condition makes every $z_n$ an integer. For an integer $M>2$ and each $k=0,\\ldots,M-1$, define\n$$\nR_k=\\sum_{\\substack{1\\le n\\le N\\\\z_n\\equiv k\\pmod M}}\n\\frac{(-1)^n}{B'(\\lambda_n)}.\n$$",
+      "id": "integer-residue-class",
+      "lean_fragment": "def KayTransferRate.InClass {N : ℕ} (lam : Fin N → ℝ) (t₀ : ℝ) (M k : ℕ) (n : Fin N) : Prop :=\n  ∃ z : ℤ, t₀ / Real.pi * (lam n - lam ⟨0, n.pos⟩) = (z : ℝ) ∧ z % (M : ℤ) = (k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $M>2$ and each $k=0,\\ldots,M-1$, define\n$$\nR_k=\\sum_{\\substack{1\\le n\\le N\\\\z_n\\equiv k\\pmod M}}\n\\frac{(-1)^n}{B'(\\lambda_n)}.\n$$",
+      "id": "residue-class-sum",
+      "lean_fragment": "noncomputable def KayTransferRate.rateSum {N : ℕ} (lam : Fin N → ℝ) (t₀ : ℝ) (M k : ℕ) : ℝ :=\n  ∑ n : Fin N with KayTransferRate.InClass lam t₀ M k n, (-1 : ℝ) ^ (n.val + 1) / KayTransferRate.derivativeAt lam n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every such $N$, spectrum, transfer time and integer $M>2$, the sums $R_0,\\ldots,R_{M-1}$ cannot all be equal?",
+      "id": "equality-of-all-residue-sums",
+      "lean_fragment": "def KayTransferRate.RateCondition {N : ℕ} (lam : Fin N → ℝ) (t₀ : ℝ) (M : ℕ) : Prop :=\n  ∀ k < M, ∀ k' < M, KayTransferRate.rateSum lam t₀ M k = KayTransferRate.rateSum lam t₀ M k'",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every such $N$, spectrum, transfer time and integer $M>2$, the sums $R_0,\\ldots,R_{M-1}$ cannot all be equal?",
+      "id": "universal-transfer-rate-conjecture",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 0 < N → ∀ (lam : Fin N → ℝ) (t₀ : ℝ), KayTransferRate.SpectrumCondition lam t₀ →\n    ∀ M : ℕ, 2 < M → ¬ KayTransferRate.RateCondition lam t₀ M",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-71c3428ee6ba076359b0e38d2e53ea346c3363fe",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the universal spectral impossibility using ordered real levels and integer residues. The pinned TrureTuring theorem provides a counterexample with eight levels and M = 4.",
+      "credit": "Alastair Kay poses the conjecture in arXiv:0903.4274v3, §3.4, p. 11, and reports a proof for M > N/2. TrureTuring contributors supply the formal refutation at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "Lemma 6 connects exact transfer at rate M/(2t₀) with equal residue-class sums. The conjecture asks whether equality can occur above the standard rate 1/t₀.",
+      "statement": "For a spectrum and transfer time satisfying the assumptions, put\n$$\nB'(\\lambda_n)=\\prod_{\\substack{1\\le j\\le N\\\\j\\ne n}}(\\lambda_n-\\lambda_j),\n\\qquad\nz_n=\\frac{t_0}{\\pi}(\\lambda_n-\\lambda_1).\n$$\nThe gap condition makes every $z_n$ an integer. For an integer $M>2$ and each $k=0,\\ldots,M-1$, define\n$$\nR_k=\\sum_{\\substack{1\\le n\\le N\\\\z_n\\equiv k\\pmod M}}\n\\frac{(-1)^n}{B'(\\lambda_n)}.\n$$\nIs it true that for every such $N$, spectrum, transfer time and integer $M>2$, the sums $R_0,\\ldots,R_{M-1}$ cannot all be equal?",
+      "title": "Kay’s transfer-rate conjecture for perfect state transfer chains"
+    },
+    "zh": {
+      "contribution": "冻结目标用有序实能级与整数剩余类表述谱猜想。固定的 TrureTuring 声明给出八能级且 M = 4 的反例。",
+      "credit": "Alastair Kay 在 arXiv:0903.4274v3 第 3.4 节第 11 页提出猜想，并报告对 M > N/2 的证明。形式化否证归于 TrureTuring 贡献者，固定在提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5。",
+      "motivation": "引理 6 将以速率 M/(2t₀) 实现精确传输与各剩余类和相等联系起来。猜想问超过通常速率 1/t₀ 时能否满足这些等式。",
+      "statement": "对满足假设的谱和转移时间，记\n$$\nB'(\\lambda_n)=\\prod_{\\substack{1\\le j\\le N\\\\j\\ne n}}(\\lambda_n-\\lambda_j),\n\\qquad\nz_n=\\frac{t_0}{\\pi}(\\lambda_n-\\lambda_1).\n$$\n相邻谱隙条件保证每个 $z_n$ 都是整数。给定整数 $M>2$，对每个 $k=0,\\ldots,M-1$ 定义\n$$\nR_k=\\sum_{\\substack{1\\le n\\le N\\\\z_n\\equiv k\\pmod M}}\n\\frac{(-1)^n}{B'(\\lambda_n)}.\n$$\n对任意满足上述条件的 $N$、谱、转移时间与整数 $M>2$，$R_0,\\ldots,R_{M-1}$ 是否一定不全相等？",
+      "title": "Kay 关于完美态转移链的传输速率猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-152410-B3F4-KayTransferRateRefutation",
+  "review_scope": {
+    "boundary_cases": "A one-level spectrum has no adjacent gaps and has unit derivative. Empty residue sums are zero. The freeze follows the positive-multiplier wording on p. 4. The p. 5 example at t₀ = π has zero multipliers.",
+    "correspondence": {
+      "conclusion": "For each admissible spectrum, transfer time and M, the M residue-class sums cannot all be equal.",
+      "correspondence": "Adding one to the Fin N index gives the paper’s index. Positive consecutive gaps imply strict order, and scaled cumulative gaps give integer residue witnesses.",
+      "definitions": "Eq. (4) defines the spectrum condition. The product on p. 5 defines the derivative. Eq. (13) together with the congruence on p. 11 defines the residue-class sums.",
+      "hypotheses": "The spectrum is finite, nonempty, real and strictly increasing, with a positive transfer time and the positive multipliers of Eq. (4). The modulus is an integer above two.",
+      "reviewer": "site-review-W-GkEbWAb1Y0JvDxPVAGKXJYcARZ7HqvS2TjWkBjh5Q",
+      "scope": "The target covers the p. 11 spectral conjecture. The p. 10 physical rate formulation is connected to this criterion by Lemma 6 at the stated integer rates.",
+      "source_statement": "The p. 11 conjecture follows the proof of Lemma 6 and the remark on composite M. It says the condition of Lemma 6 is impossible for any M > 2."
+    },
+    "dependencies": "Target uses Mathlib finite products, finite sums and the real constant π. Solution imports Target and the pinned TrureTuring declaration.",
+    "domains": "The levels and transfer time are real, N and the gap multipliers are positive naturals, and the residue test uses integers with a natural modulus M > 2.",
+    "nonvacuity": "The pinned counterexample has eight levels, t₀ = π and M = 4, with four nonempty residue classes at equal sums and all adjacent multipliers positive.",
+    "preparer": "site-publication-71c3428ee6ba076359b0e38d2e53ea346c3363fe",
+    "reviewer": "site-review-W-GkEbWAb1Y0JvDxPVAGKXJYcARZ7HqvS2TjWkBjh5Q",
+    "source_sha256": "d27f813e374c4120d132834bfa2fe022f17e99fbf99c74a5e5c8b49caae9c955",
+    "target_digest": "c627c03b4589f662272ceb3c406344c9617cc09d6c41d16b2161093124f355ab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alastair Kay"
+    ],
+    "locator": "arXiv:0903.4274v3, §3.4, “Transfer Rate,” printed and PDF p. 11, conjecture immediately after the proof of Lemma 6.",
+    "path": "README.md",
+    "prior_credit": "Alastair Kay poses the conjecture and reports a proof for M > N/2 in §3.4. TrureTuring contributors refute the full conjecture in D5.S3.Quantum.Dynamics.KayTransferRateRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 with an eight-level spectrum for M = 4 and t₀ = π.",
+    "revision": "71c3428ee6ba076359b0e38d2e53ea346c3363fe",
+    "sha256": "d27f813e374c4120d132834bfa2fe022f17e99fbf99c74a5e5c8b49caae9c955"
+  },
+  "source_digest": "d27f813e374c4120d132834bfa2fe022f17e99fbf99c74a5e5c8b49caae9c955",
+  "sources": {
+    "README.md": {
+      "sha256": "d27f813e374c4120d132834bfa2fe022f17e99fbf99c74a5e5c8b49caae9c955"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\n\n/- Definitions adapted from TrureTuring (Apache-2.0),\n   D5/S3/Quantum/Dynamics/KayTransferRateRefutation.lean at\n   0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5. -/\n\n/-- The perfect state transfer condition of Eqn. (st_cond) of arXiv:0903.4274v3 for the levels\n`lam 0, …, lam (N - 1)` and the transfer time `t₀`: every gap between consecutive levels is\n`(2 m + 1) π / t₀` for a positive integer `m`, which may vary with the gap. -/\ndef KayTransferRate.SpectrumCondition {N : ℕ} (lam : Fin N → ℝ) (t₀ : ℝ) : Prop :=\n  0 < t₀ ∧ ∃ m : ℕ → ℕ, ∀ n : ℕ, ∀ h : n + 1 < N,\n    0 < m n ∧\n      lam ⟨n + 1, h⟩ - lam ⟨n, Nat.lt_of_succ_lt h⟩ = (2 * (m n : ℝ) + 1) * Real.pi / t₀\n\n/-- `B'(λ_n) = ∏_{j ≠ n} (λ_n - λ_j)`, the derivative of `B(λ) = ∏_j (λ - λ_j)` at `λ_n`. -/\ndef KayTransferRate.derivativeAt {N : ℕ} (lam : Fin N → ℝ) (n : Fin N) : ℝ :=\n  ∏ j : Fin N with j ≠ n, (lam n - lam j)\n\n/-- The level `n` lies in the residue class `k` modulo `M`: the real number\n`(t₀ / π) (λ_n - λ_1)` is an integer congruent to `k` modulo `M`. -/\ndef KayTransferRate.InClass {N : ℕ} (lam : Fin N → ℝ) (t₀ : ℝ) (M k : ℕ) (n : Fin N) : Prop :=\n  ∃ z : ℤ, t₀ / Real.pi * (lam n - lam ⟨0, n.pos⟩) = (z : ℝ) ∧ z % (M : ℤ) = (k : ℤ)\n\nopen Classical in\n/-- `R_k = ∑ (-1)^n / B'(λ_n)` of Eqn. (rate_cond), summed over the levels of the residue class\n`k` modulo `M`; the sign uses the source's index, which starts at one. -/\nnoncomputable def KayTransferRate.rateSum {N : ℕ} (lam : Fin N → ℝ) (t₀ : ℝ) (M k : ℕ) : ℝ :=\n  ∑ n : Fin N with KayTransferRate.InClass lam t₀ M k n, (-1 : ℝ) ^ (n.val + 1) / KayTransferRate.derivativeAt lam n\n\n/-- The condition of the rate lemma: all `R_k` for `k = 0, …, M - 1` are equal. -/\ndef KayTransferRate.RateCondition {N : ℕ} (lam : Fin N → ℝ) (t₀ : ℝ) (M : ℕ) : Prop :=\n  ∀ k < M, ∀ k' < M, KayTransferRate.rateSum lam t₀ M k = KayTransferRate.rateSum lam t₀ M k'\n\n/-- Kay's transfer-rate conjecture: no nonempty spectrum fulfilling the perfect state transfer\ncondition fulfils the condition of the rate lemma for an integer `M > 2`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 0 < N → ∀ (lam : Fin N → ℝ) (t₀ : ℝ), KayTransferRate.SpectrumCondition lam t₀ →\n    ∀ M : ℕ, 2 < M → ¬ KayTransferRate.RateCondition lam t₀ M\n",
+    "state": "preparing",
+    "target_digest": "c627c03b4589f662272ceb3c406344c9617cc09d6c41d16b2161093124f355ab"
+  },
+  "target_id": "proposition"
+}
