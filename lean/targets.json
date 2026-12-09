@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-152410-B3F4-KayTransferRateRefutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a spectrum and transfer time satisfying the assumptions, put\n$$\nB'(\\lambda_n)=\\prod_{\\substack{1\\le j\\le N\\\\j\\ne n}}(\\lambda_n-\\lambda_j),\n\\qquad\nz_n=\\frac{t_0}{\\pi}(\\lambda_n-\\lambda_1).\n$$\nThe gap condition makes every $z_n$ an integer. For an integer $M>2$ and each $k=0,\\ldots,M-1$, define\n$$\nR_k=\\sum_{\\substack{1\\le n\\le N\\\\z_n\\equiv k\\pmod M}}\n\\frac{(-1)^n}{B'(\\lambda_n)}.\n$$\nIs it true that for every such $N$, spectrum, transfer time and integer $M>2$, the sums $R_0,\\ldots,R_{M-1}$ cannot all be equal?",
+          "title": "Kay’s transfer-rate conjecture for perfect state transfer chains",
+          "value": "Under Lemma 6, equal residue-class sums characterize exact transmission at rate $M/(2t_0)$. The conjecture asks whether the spectral condition can hold for a rate exceeding the standard $1/t_0$."
+        },
+        "zh": {
+          "statement": "对满足假设的谱和转移时间，记\n$$\nB'(\\lambda_n)=\\prod_{\\substack{1\\le j\\le N\\\\j\\ne n}}(\\lambda_n-\\lambda_j),\n\\qquad\nz_n=\\frac{t_0}{\\pi}(\\lambda_n-\\lambda_1).\n$$\n相邻谱隙条件保证每个 $z_n$ 都是整数。给定整数 $M>2$，对每个 $k=0,\\ldots,M-1$ 定义\n$$\nR_k=\\sum_{\\substack{1\\le n\\le N\\\\z_n\\equiv k\\pmod M}}\n\\frac{(-1)^n}{B'(\\lambda_n)}.\n$$\n对任意满足上述条件的 $N$、谱、转移时间与整数 $M>2$，$R_0,\\ldots,R_{M-1}$ 是否一定不全相等？",
+          "title": "Kay 关于完美态转移链的传输速率猜想",
+          "value": "依引理 6，各剩余类求和相等是以速率 $M/(2t_0)$ 实现精确传输的充要条件。猜想问谱条件能否在速率超过通常的 $1/t_0$ 时成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alastair Kay"
+        ],
+        "locator": "arXiv:0903.4274v3, §3.4, “Transfer Rate,” printed and PDF p. 11, conjecture immediately after the proof of Lemma 6.",
+        "path": "README.md",
+        "prior_credit": "Alastair Kay poses the conjecture and reports a proof for M > N/2 in §3.4. TrureTuring contributors refute the full conjecture in D5.S3.Quantum.Dynamics.KayTransferRateRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 with an eight-level spectrum for M = 4 and t₀ = π.",
+        "revision": "71c3428ee6ba076359b0e38d2e53ea346c3363fe",
+        "sha256": "d27f813e374c4120d132834bfa2fe022f17e99fbf99c74a5e5c8b49caae9c955"
+      },
+      "state": "preparing",
+      "target_digest": "c627c03b4589f662272ceb3c406344c9617cc09d6c41d16b2161093124f355ab"
+    }
+  }
 }
