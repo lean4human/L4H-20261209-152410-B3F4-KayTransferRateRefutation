@@ -24,6 +24,30 @@
           "value": "依引理 6，各剩余类求和相等是以速率 $M/(2t_0)$ 实现精确传输的充要条件。猜想问谱条件能否在速率超过通常的 $1/t_0$ 时成立。"
         }
       },
+      "review": {
+        "boundary_cases": "A one-level spectrum has no adjacent gaps and has unit derivative. Empty residue sums are zero. The freeze follows the positive-multiplier wording on p. 4. The p. 5 example at t₀ = π has zero multipliers.",
+        "correspondence": {
+          "conclusion": "For each admissible spectrum, transfer time and M, the M residue-class sums cannot all be equal.",
+          "correspondence": "Adding one to the Fin N index gives the paper’s index. Positive consecutive gaps imply strict order, and scaled cumulative gaps give integer residue witnesses.",
+          "definitions": "Eq. (4) defines the spectrum condition. The product on p. 5 defines the derivative. Eq. (13) together with the congruence on p. 11 defines the residue-class sums.",
+          "hypotheses": "The spectrum is finite, nonempty, real and strictly increasing, with a positive transfer time and the positive multipliers of Eq. (4). The modulus is an integer above two.",
+          "reviewer": "site-review-W-GkEbWAb1Y0JvDxPVAGKXJYcARZ7HqvS2TjWkBjh5Q",
+          "scope": "The target covers the p. 11 spectral conjecture. The p. 10 physical rate formulation is connected to this criterion by Lemma 6 at the stated integer rates.",
+          "source_statement": "The p. 11 conjecture follows the proof of Lemma 6 and the remark on composite M. It says the condition of Lemma 6 is impossible for any M > 2."
+        },
+        "dependencies": "Target uses Mathlib finite products, finite sums and the real constant π. Solution imports Target and the pinned TrureTuring declaration.",
+        "domains": "The levels and transfer time are real, N and the gap multipliers are positive naturals, and the residue test uses integers with a natural modulus M > 2.",
+        "evidence": {
+          "audit_sha256": "808f0269f47a159739b3a7e8c7a54283d6c4cd1485f8fe124172f980358a4ca0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f82f3f96c6cd224fbd8705651bafe8959f9b39eb71aa7e8d2f77d74e675fdb99"
+        },
+        "nonvacuity": "The pinned counterexample has eight levels, t₀ = π and M = 4, with four nonempty residue classes at equal sums and all adjacent multipliers positive.",
+        "preparer": "site-publication-71c3428ee6ba076359b0e38d2e53ea346c3363fe",
+        "reviewer": "site-review-W-GkEbWAb1Y0JvDxPVAGKXJYcARZ7HqvS2TjWkBjh5Q",
+        "source_sha256": "d27f813e374c4120d132834bfa2fe022f17e99fbf99c74a5e5c8b49caae9c955",
+        "target_digest": "c627c03b4589f662272ceb3c406344c9617cc09d6c41d16b2161093124f355ab"
+      },
       "source": {
         "authors": [
           "Alastair Kay"
@@ -34,7 +58,7 @@
         "revision": "71c3428ee6ba076359b0e38d2e53ea346c3363fe",
         "sha256": "d27f813e374c4120d132834bfa2fe022f17e99fbf99c74a5e5c8b49caae9c955"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c627c03b4589f662272ceb3c406344c9617cc09d6c41d16b2161093124f355ab"
     }
   }
